@@ -1,0 +1,61 @@
+---
+import Section from './Section.astro';
+import { t } from '../i18n';
+const { create } = t;
+---
+
+<Section
+  id="create"
+  kicker={create.kicker}
+  heading={create.heading}
+  intro={create.intro}
+>
+  <ul class="space-y-4">
+    {
+      create.items.map((item) => (
+        <li class="rounded-xl border border-line bg-surface-card p-5">
+          <h3 class="font-semibold text-ink">
+            {item.title}
+            {'date' in item && item.date && (
+              <span class="ml-2 text-xs font-normal text-ink-muted">
+                {item.date}
+              </span>
+            )}
+          </h3>
+          <p class="mt-1 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+          {
+            'href' in item && item.href && (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener"
+                class="mt-2 inline-block text-sm font-medium text-accent hover:underline"
+              >
+                {'linkLabel' in item && item.linkLabel ? item.linkLabel : '看更多 →'}
+              </a>
+            )
+          }
+          {
+            'links' in item && item.links && (
+              <ul class="mt-3 space-y-1.5 text-sm">
+                {item.links.map((l) => (
+                  <li class="flex items-baseline gap-2">
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener"
+                      class="font-medium text-accent hover:underline"
+                    >
+                      {l.label} →
+                    </a>
+                    {l.date && <span class="text-xs text-ink-muted">{l.date}</span>}
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </li>
+      ))
+    }
+  </ul>
+</Section>

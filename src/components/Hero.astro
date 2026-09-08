@@ -1,0 +1,73 @@
+---
+import { t } from '../i18n';
+const { hero } = t;
+---
+
+<section id="top" class="mx-auto max-w-5xl px-6 pb-8 pt-20 sm:pt-28">
+  <div class="grid items-center gap-12 md:grid-cols-[1.4fr_1fr]">
+    <div>
+      {
+        hero.status && (
+          <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface-subtle px-3 py-1 text-sm text-ink-muted">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+            </span>
+            {hero.status}
+          </p>
+        )
+      }
+
+      <h1
+        class="text-balance text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl"
+      >
+        {hero.heading}
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
+        {hero.intro}
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href={hero.primaryCta.href}
+          class="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+        >
+          {hero.primaryCta.label}
+        </a>
+        <a
+          href={hero.secondaryCta.href}
+          class="rounded-md border border-line px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+        >
+          {hero.secondaryCta.label}
+        </a>
+      </div>
+
+      <ul class="mt-10 flex flex-wrap gap-x-2 gap-y-1 text-sm text-ink-muted">
+        {
+          hero.roles.map((role, i) => (
+            <li class="flex items-center gap-2">
+              {i > 0 && <span class="text-line">·</span>}
+              {role}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    {/* Workfolk Studio 角色形象。換圖：覆蓋 public/avatar.jpg（或改這裡的 src）。 */}
+    <div class="mx-auto w-full max-w-xs md:mx-0">
+      <div
+        class="aspect-square overflow-hidden rounded-2xl border border-line bg-surface-subtle"
+      >
+        <img
+          src="/avatar.jpg"
+          alt="Hank Chi 的 Workfolk Studio 角色形象"
+          width="1000"
+          height="1000"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    </div>
+  </div>
+</section>

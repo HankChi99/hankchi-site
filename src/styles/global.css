@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Dark mode driven by a `.dark` class on <html> (toggle + system default). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Noto Sans TC", ui-sans-serif, system-ui, -apple-system,
+    "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  /* Deep-blue accent scale */
+  --color-navy-50: #eef3fb;
+  --color-navy-100: #d6e2f4;
+  --color-navy-200: #adc4e8;
+  --color-navy-300: #7f9fd6;
+  --color-navy-400: #5178bd;
+  --color-navy-500: #33599f;
+  --color-navy-600: #244480;
+  --color-navy-700: #1a365d;
+  --color-navy-800: #142a49;
+  --color-navy-900: #0f1f36;
+  --color-navy-950: #091324;
+
+  /* Semantic tokens — resolve to the runtime vars below, which flip in .dark */
+  --color-surface: var(--bg);
+  --color-surface-subtle: var(--bg-subtle);
+  --color-surface-card: var(--bg-card);
+  --color-line: var(--border-c);
+  --color-ink: var(--text-c);
+  --color-ink-muted: var(--text-muted-c);
+  --color-accent: var(--accent-c);
+  --color-accent-soft: var(--accent-soft-c);
+}
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f6f7f9;
+  --bg-card: #ffffff;
+  --border-c: #e5e7eb;
+  --text-c: #17202e;
+  --text-muted-c: #566072;
+  --accent-c: #1a365d;
+  --accent-soft-c: #eef3fb;
+}
+
+.dark {
+  --bg: #0b1220;
+  --bg-subtle: #0f1a2e;
+  --bg-card: #111d33;
+  --border-c: #23324c;
+  --text-c: #e8ecf3;
+  --text-muted-c: #98a5b8;
+  --accent-c: #7aa2e3;
+  --accent-soft-c: #16233c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--text-c);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--accent-c);
+    color: #fff;
+  }
+  .dark ::selection {
+    color: #0b1220;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

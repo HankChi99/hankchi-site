@@ -1,0 +1,26 @@
+---
+import Section from './Section.astro';
+import { t } from '../i18n';
+const { principles } = t;
+---
+
+<Section
+  id="principles"
+  kicker={principles.kicker}
+  heading={principles.heading}
+  intro={principles.intro}
+>
+  <ol class="grid gap-6 sm:grid-cols-3">
+    {
+      principles.items.map((item, i) => (
+        <li class="rounded-2xl border border-line bg-surface-card p-6">
+          <p class="font-mono text-2xl font-bold text-accent">
+            {String(i + 1).padStart(2, '0')}
+          </p>
+          <h3 class="mt-3 text-lg font-bold text-ink">{item.name}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

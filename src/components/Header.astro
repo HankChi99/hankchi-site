@@ -1,0 +1,126 @@
+---
+import { nav, site } from '../data/site';
+import { t } from '../i18n';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-line bg-surface/80 backdrop-blur supports-[backdrop-filter]:bg-surface/70"
+>
+  <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
+    <a
+      href="#top"
+      class="flex items-baseline gap-2 font-bold tracking-tight text-ink"
+    >
+      {site.brand}
+      <span class="text-xs font-medium tracking-normal text-ink-muted"
+        >{site.studio}</span
+      >
+    </a>
+
+    <nav class="hidden items-center gap-7 md:flex" aria-label="主要導覽">
+      {
+        nav.map((item) => (
+          <a
+            href={`#${item.id}`}
+            class="text-sm text-ink-muted transition-colors hover:text-ink"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="#contact"
+        class="hidden rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:inline-block"
+      >
+        {t.header.cta}
+      </a>
+      <ThemeToggle />
+      <button
+        id="nav-toggle"
+        type="button"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-ink-muted transition-colors hover:border-accent hover:text-accent md:hidden"
+        aria-label="開啟選單"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <svg
+          class="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav"
+    class="border-t border-line bg-surface px-6 py-3 md:hidden"
+    aria-label="行動版導覽"
+    hidden
+  >
+    <ul class="flex flex-col">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={`#${item.id}`}
+              class="block py-2 text-sm text-ink-muted transition-colors hover:text-ink"
+              data-nav-link
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="mt-2">
+        <a
+          href="#contact"
+          class="block rounded-md bg-accent px-4 py-2 text-center text-sm font-semibold text-white"
+          data-nav-link
+        >
+          {t.header.cta}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('nav-toggle');
+  const panel = document.getElementById('mobile-nav');
+
+  function close() {
+    panel?.setAttribute('hidden', '');
+    btn?.setAttribute('aria-expanded', 'false');
+    btn?.setAttribute('aria-label', '開啟選單');
+  }
+  function open() {
+    panel?.removeAttribute('hidden');
+    btn?.setAttribute('aria-expanded', 'true');
+    btn?.setAttribute('aria-label', '關閉選單');
+  }
+
+  btn?.addEventListener('click', () => {
+    if (panel?.hasAttribute('hidden')) open();
+    else close();
+  });
+
+  panel?.querySelectorAll('[data-nav-link]').forEach((a) =>
+    a.addEventListener('click', close)
+  );
+
+  // 視窗放大到桌機版時，把展開狀態收掉，避免殘留
+  window
+    .matchMedia('(min-width: 768px)')
+    .addEventListener('change', (e) => e.matches && close());
+</script>

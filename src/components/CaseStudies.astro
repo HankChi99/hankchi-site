@@ -1,0 +1,29 @@
+---
+import Section from './Section.astro';
+import { t } from '../i18n';
+const { work } = t;
+---
+
+<Section
+  id="work"
+  kicker={work.kicker}
+  heading={work.heading}
+  intro={work.intro}
+  subtle
+>
+  <ol class="space-y-4">
+    {
+      work.items.map((item, i) => (
+        <li class="rounded-xl border border-line bg-surface p-5 sm:p-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent">
+            {String(i + 1).padStart(2, '0')} · {item.client}
+          </p>
+          <h3 class="mt-1.5 text-lg font-bold text-ink">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            {item.outcome}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

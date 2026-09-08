@@ -1,0 +1,49 @@
+---
+import Section from './Section.astro';
+import { t } from '../i18n';
+const { about } = t;
+---
+
+<Section id="about" kicker={about.kicker} heading={about.heading} subtle>
+  <div class="grid gap-12 md:grid-cols-[1.6fr_1fr]">
+    <div class="space-y-5 text-lg leading-relaxed text-ink-muted">
+      {about.paragraphs.map((p) => <p>{p}</p>)}
+
+      <div class="pt-4">
+        <p class="mb-3 text-sm font-semibold text-ink">{about.hatsLabel}</p>
+        <ul class="flex flex-wrap gap-2">
+          {
+            about.hats.map((hat) => (
+              <li class="rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink-muted">
+                {hat}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <figure class="md:pt-2">
+      <div
+        class="aspect-[3/4] w-full overflow-hidden rounded-2xl border border-line bg-surface-subtle"
+      >
+        {/* 換照片：覆蓋 public/hank.jpg（或改這裡的 src） */}
+        <img
+          src="/hank.jpg"
+          alt="Hank Chi"
+          width="900"
+          height="1200"
+          loading="lazy"
+          class="h-full w-full object-cover object-top"
+        />
+      </div>
+      {
+        about.photo.caption && (
+          <figcaption class="mt-2 text-xs text-ink-muted">
+            {about.photo.caption}
+          </figcaption>
+        )
+      }
+    </figure>
+  </div>
+</Section>

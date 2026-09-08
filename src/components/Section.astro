@@ -1,0 +1,41 @@
+---
+interface Props {
+  id: string;
+  kicker?: string;
+  heading?: string;
+  intro?: string;
+  subtle?: boolean;
+}
+const { id, kicker, heading, intro, subtle = false } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    'scroll-mt-20 border-t border-line py-20 sm:py-28',
+    subtle && 'bg-surface-subtle',
+  ]}
+>
+  <div class="mx-auto max-w-5xl px-6">
+    {
+      (kicker || heading) && (
+        <header class="mb-12 max-w-2xl">
+          {kicker && (
+            <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+              {kicker}
+            </p>
+          )}
+          {heading && (
+            <h2 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              {heading}
+            </h2>
+          )}
+          {intro && (
+            <p class="mt-4 text-lg leading-relaxed text-ink-muted">{intro}</p>
+          )}
+        </header>
+      )
+    }
+    <slot />
+  </div>
+</section>

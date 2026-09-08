@@ -1,0 +1,28 @@
+---
+import Section from './Section.astro';
+import { t } from '../i18n';
+const { journey } = t;
+---
+
+<Section
+  id="journey"
+  kicker={journey.kicker}
+  heading={journey.heading}
+  intro={journey.intro}
+  subtle
+>
+  <ol class="relative border-l border-line pl-6">
+    {
+      journey.items.map((item) => (
+        <li class="relative pb-8 last:pb-0">
+          <span
+            class="absolute -left-[1.6rem] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-surface"
+          />
+          <p class="text-sm font-semibold text-accent">{item.time}</p>
+          <h3 class="mt-1 font-bold text-ink">{item.title}</h3>
+          <p class="mt-1 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
