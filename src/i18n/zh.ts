@@ -81,6 +81,16 @@ export const zh = {
         href: 'https://github.com/HankChi99/Shared-Family-Care-Log',
       },
       {
+        title: '人生星球 — Life Planets',
+        tag: 'Vibe coding · 2026.10',
+        story:
+          '身為想把人生五個面向都顧到的人，我想要一個每天打開就能做一點小行動的地方 —— 把「死前想完成的事」變成星球上的地標，做一點，星系就被織起來一點。',
+        agile:
+          '從「每天 3 個小行動」這個最小循環開始，再一層層長出星系、夥伴、大樹、回顧。',
+        ai: '用 Claude Code 從零做出來，部署在 Vercel；角色是 Workfolk 的沃夫。',
+        demo: 'https://life-planets.vercel.app/',
+      },
+      {
         title: '學會用 AI 寫網站',
         tag: 'Vibe coding · 2026.09',
         story:
