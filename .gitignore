@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # backup source assets (kept out of the repo)
 _source-assets/
+
+# internal notes (kept out of the public repo)
+CONTENT-TODO.md
