@@ -14,13 +14,11 @@ export const site = {
 
 /** 導覽列項目（錨點對應 index.astro 的各區塊 id）。 */
 export const nav = [
-  { id: 'journey', label: '路徑' },
-  { id: 'now', label: '記錄' },
-  { id: 'create', label: '創作' },
-  { id: 'work', label: '底氣' },
-  { id: 'principles', label: '方法' },
-  { id: 'about', label: '關於' },
-  { id: 'contact', label: '聯絡' },
+  { id: 'now', label: 'Use case' },
+  { id: 'rules', label: '守則' },
+  { id: 'subscribe', label: '月報' },
+  { id: 'contact', label: '問問題' },
+  { href: '/about/', label: '關於' },
 ];
 
 /**

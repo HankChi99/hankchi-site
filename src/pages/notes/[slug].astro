@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import NoteCard from '../../components/NoteCard.astro';
+import { publicNotes, noteDate, noteSummary } from '../../lib/notes';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return publicNotes.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const date = noteDate(item.tag);
+const url = new URL(`/notes/${item.slug}/`, Astro.site ?? site.url).href;
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: item.title,
+  description: noteSummary(item),
+  url,
+  author: { '@type': 'Person', name: site.brand, url: site.url },
+  ...(date ? { datePublished: date.toISOString().slice(0, 10) } : {}),
+};
+---
+
+<Layout title={`${item.title} — ${site.brand}`} description={noteSummary(item)}>
+  <Header />
+  <main id="main" class="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+    <a href="/#now" class="text-sm text-ink-muted hover:text-accent">← 回到所有記錄</a>
+    <ul class="mt-6">
+      <NoteCard item={item} detail />
+    </ul>
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  </main>
+  <Footer />
+</Layout>

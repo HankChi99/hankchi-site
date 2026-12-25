@@ -1,0 +1,20 @@
+---
+import Section from './Section.astro';
+import { t } from '../i18n';
+import { socials } from '../data/site';
+const { subscribe } = t;
+---
+
+<Section id="subscribe" kicker={subscribe.kicker} heading={subscribe.heading} intro={subscribe.intro} subtle>
+  <div class="rounded-xl border border-dashed border-accent bg-surface p-5 text-sm text-ink-muted">
+    <p>{subscribe.pending}</p>
+    <a
+      href={socials.linkedin}
+      target="_blank"
+      rel="me noopener"
+      class="mt-3 inline-block rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+    >
+      在 LinkedIn 追蹤 →
+    </a>
+  </div>
+</Section>

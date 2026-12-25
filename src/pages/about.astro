@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import About from '../components/About.astro';
+import CaseStudies from '../components/CaseStudies.astro';
+import Principles from '../components/Principles.astro';
+import Journey from '../components/Journey.astro';
+import Create from '../components/Create.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+
+<Layout title={`關於 — ${site.brand}`}>
+  <Header />
+  <main id="main">
+    <About />
+    <CaseStudies />
+    <Principles />
+    <Journey />
+    <Create />
+  </main>
+  <Footer />
+</Layout>

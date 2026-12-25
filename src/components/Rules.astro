@@ -1,0 +1,19 @@
+---
+import Section from './Section.astro';
+import { t } from '../i18n';
+const { rules } = t;
+---
+
+<Section id="rules" kicker={rules.kicker} heading={rules.heading} intro={rules.intro}>
+  <ol class="grid gap-4 sm:grid-cols-2">
+    {
+      rules.items.map((r, i) => (
+        <li class="rounded-xl border border-line bg-surface-card p-5">
+          <p class="text-xs font-semibold text-accent">守則 {i + 1}</p>
+          <h3 class="mt-1 font-bold text-ink">{r.name}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{r.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
