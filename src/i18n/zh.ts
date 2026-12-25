@@ -70,6 +70,15 @@ export const zh = {
     updated: '持續更新中',
     items: [
       {
+        title: '社畜沃夫動態表情貼：AI 驗規格，我按送出',
+        tag: '創作自動化 · 2026.12',
+        story:
+          '身為經營 Workfolk 的人，我想把沃夫做成 LINE 動態表情貼上架，但不想自己一張一張對規格、填表單。',
+        agile:
+          '先讓小重力（Antigravity）把 40 顆表情貼生完，再對著 LINE 官方規格逐項驗；說明超過字數、檔案太大傳不上去，都是當場改、當場重傳，最後停在送出申請前。',
+        ai: '用 Claude in Chrome 在我自己的 Chrome 裡建草稿；登入和送出申請這兩步留給我自己按。',
+      },
+      {
         featured: true,
         title: 'Shared Family Care Log — 長輩照護交班系統',
         tag: 'Hackathon · 2026.01',
